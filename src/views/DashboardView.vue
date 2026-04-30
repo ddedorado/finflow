@@ -9,6 +9,7 @@ import TransactionList from '@/components/transactions/TransactionList.vue'
 import TransactionForm from '@/components/transactions/TransactionForm.vue'
 import TransactionDetail from '@/components/transactions/TransactionDetail.vue'
 import QuickAdd from '@/components/transactions/QuickAdd.vue'
+import ConfirmDialog from '@/components/ui/ConfirmDialog.vue'
 import { useBalance } from '@/composables/useBalance'
 import { useTransactionsStore } from '@/stores/transactions'
 import { useTransactions } from '@/composables/useTransactions'
@@ -59,9 +60,21 @@ const handleEditFromDetail = (id: string) => {
   openForm(id)
 }
 
-const handleDeleteFromDetail = async (id: string) => {
+const deletingId = ref<string | null>(null)
+
+const requestDelete = (id: string) => {
   selectedId.value = null
-  await deleteTransaction(id)
+  deletingId.value = id
+}
+
+const confirmDelete = async () => {
+  if (!deletingId.value) return
+  await deleteTransaction(deletingId.value)
+  deletingId.value = null
+}
+
+const cancelDelete = () => {
+  deletingId.value = null
 }
 </script>
 
@@ -113,7 +126,7 @@ const handleDeleteFromDetail = async (id: string) => {
             Ver todos
           </button>
         </div>
-        <TransactionList :transactions="recentTransactions" compact @edit="openForm" @select="selectedId = $event" />
+        <TransactionList :transactions="recentTransactions" compact @edit="openForm" @delete="requestDelete" @select="selectedId = $event" />
       </div>
 
       <!-- FAB group -->
@@ -141,7 +154,7 @@ const handleDeleteFromDetail = async (id: string) => {
       :transaction="selectedTransaction"
       @close="selectedId = null"
       @edit="handleEditFromDetail"
-      @delete="handleDeleteFromDetail"
+      @delete="requestDelete"
     />
 
     <!-- Form modal -->
@@ -153,5 +166,15 @@ const handleDeleteFromDetail = async (id: string) => {
 
     <!-- Quick add -->
     <QuickAdd v-if="showQuickAdd" @close="showQuickAdd = false" />
+
+    <!-- Confirm delete dialog -->
+    <ConfirmDialog
+      v-if="deletingId"
+      title="Eliminar movimiento"
+      message="¿Seguro que quieres eliminar este movimiento? Esta acción no se puede deshacer."
+      confirm-label="Eliminar"
+      @confirm="confirmDelete"
+      @cancel="cancelDelete"
+    />
   </div>
 </template>

@@ -74,9 +74,9 @@ const handleEditFromDetail = (id: string) => {
   openForm(id)
 }
 
-const handleDeleteFromDetail = async (id: string) => {
+const handleDeleteFromDetail = (id: string) => {
   selectedId.value = null
-  await deleteTransaction(id)
+  requestDelete(id)
 }
 
 const deletingId = ref<string | null>(null)
