@@ -56,7 +56,7 @@ const periodLabel = computed(() => {
   <div class="p-4 rounded-xl bg-[var(--tw-surface)] border border-[var(--tw-border)]">
     <div class="flex items-center justify-between mb-2">
       <div>
-        <p class="text-sm font-medium">{{ category?.name || budget.category }}</p>
+        <p class="text-sm font-medium">{{ budget.concept || category?.name || budget.category }}</p>
         <p class="text-[10px] text-muted">{{ category?.name ?? budget.category }} · {{ periodLabel }}</p>
       </div>
       <div class="text-right">

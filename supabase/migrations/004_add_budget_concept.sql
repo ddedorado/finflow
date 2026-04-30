@@ -1,0 +1,1 @@
+ALTER TABLE budgets ADD COLUMN IF NOT EXISTS encrypted_concept TEXT DEFAULT '';

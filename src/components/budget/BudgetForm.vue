@@ -15,6 +15,7 @@ const { createBudget, updateBudget } = useBudget()
 const settings = useSettingsStore()
 
 const category = ref(props.budget?.category ?? '')
+const concept = ref(props.budget?.concept ?? '')
 const period = ref<BudgetPeriod>(props.budget?.period ?? 'monthly')
 const limitAmount = ref(props.budget?.limitAmount?.toString() ?? '')
 const isActive = ref(props.budget?.isActive ?? true)
@@ -32,6 +33,7 @@ const handleSubmit = async () => {
 
   const input = {
     category: category.value,
+    concept: concept.value,
     period: period.value,
     limitAmount: parseFloat(limitAmount.value),
     isActive: isActive.value,
@@ -70,6 +72,11 @@ useFocusTrap(sheetRef)
       </div>
 
       <form class="space-y-4" @submit.prevent="handleSubmit">
+        <div>
+          <label class="text-xs text-muted font-medium mb-1 block">Concepto</label>
+          <input v-model="concept" type="text" maxlength="100" placeholder="Ej: Comida del mes, Ocio semanal…" class="w-full px-4 py-3 rounded-xl bg-[var(--tw-bg-base)] border border-[var(--tw-border)] outline-none focus:border-primary" />
+        </div>
+
         <div>
           <label class="text-xs text-muted font-medium mb-1 block">Categoría</label>
           <select v-model="category" required class="w-full px-4 py-3 rounded-xl bg-[var(--tw-bg-base)] border border-[var(--tw-border)] outline-none focus:border-primary">

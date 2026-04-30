@@ -7,6 +7,7 @@ import PeriodSelector from '@/components/common/PeriodSelector.vue'
 import TransactionList from '@/components/transactions/TransactionList.vue'
 import TransactionForm from '@/components/transactions/TransactionForm.vue'
 import TransactionDetail from '@/components/transactions/TransactionDetail.vue'
+import ConfirmDialog from '@/components/ui/ConfirmDialog.vue'
 import { useTransactionsStore } from '@/stores/transactions'
 import { useSettingsStore } from '@/stores/settings'
 import { useTransactions } from '@/composables/useTransactions'
@@ -77,6 +78,22 @@ const handleDeleteFromDetail = async (id: string) => {
   selectedId.value = null
   await deleteTransaction(id)
 }
+
+const deletingId = ref<string | null>(null)
+
+const requestDelete = (id: string) => {
+  deletingId.value = id
+}
+
+const confirmDelete = async () => {
+  if (!deletingId.value) return
+  await deleteTransaction(deletingId.value)
+  deletingId.value = null
+}
+
+const cancelDelete = () => {
+  deletingId.value = null
+}
 </script>
 
 <template>
@@ -138,6 +155,7 @@ const handleDeleteFromDetail = async (id: string) => {
         <TransactionList
           :transactions="filteredTransactions"
           @edit="openForm"
+          @delete="requestDelete"
           @select="selectedId = $event"
         />
       </div>
@@ -157,6 +175,16 @@ const handleDeleteFromDetail = async (id: string) => {
       v-if="showForm"
       :transaction="editingTransaction"
       @close="closeForm"
+    />
+
+    <!-- Confirm delete dialog -->
+    <ConfirmDialog
+      v-if="deletingId"
+      title="Eliminar movimiento"
+      message="¿Seguro que quieres eliminar este movimiento? Esta acción no se puede deshacer."
+      confirm-label="Eliminar"
+      @confirm="confirmDelete"
+      @cancel="cancelDelete"
     />
   </div>
 </template>

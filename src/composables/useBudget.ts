@@ -14,6 +14,7 @@ export function useBudget() {
       id: crypto.randomUUID(),
       userId,
       category: validated.category,
+      concept: validated.concept,
       period: validated.period,
       limitAmount: validated.limitAmount,
       isActive: validated.isActive,

@@ -40,6 +40,7 @@ export interface Budget {
   id: string
   userId: string
   category: string
+  concept: string
   period: BudgetPeriod
   limitAmount: number
   isActive: boolean
@@ -50,6 +51,7 @@ export interface EncryptedBudget {
   id: string
   user_id: string
   category: string
+  encrypted_concept: string
   period: BudgetPeriod
   encrypted_limit_amount: string
   is_active: boolean

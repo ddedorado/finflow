@@ -12,6 +12,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   edit: [id: string]
+  delete: [id: string]
   select: [id: string]
 }>()
 
@@ -42,6 +43,7 @@ const { list, containerProps, wrapperProps } = useVirtualList(
           :key="transaction.id"
           :transaction="transaction"
           @edit="emit('edit', $event)"
+          @delete="emit('delete', $event)"
           @select="emit('select', $event)"
         />
       </div>
@@ -54,6 +56,7 @@ const { list, containerProps, wrapperProps } = useVirtualList(
         :key="transaction.id"
         :transaction="transaction"
         @edit="emit('edit', $event)"
+        @delete="emit('delete', $event)"
         @select="emit('select', $event)"
       />
     </div>
