@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #6C5CE7;
+  --color-primary-light: #A29BFE;
+  --color-success: #00B894;
+  --color-danger: #FF6B6B;
+  --color-warning: #FDCB6E;
+  --color-background: #0D1117;
+  --color-background-light: #F8F9FA;
+  --color-surface: #161B22;
+  --color-surface-light: #FFFFFF;
+  --color-content: #E6EDF3;
+  --color-content-light: #1F2937;
+  --color-muted: #8B949E;
+  --color-border: #30363D;
+  --color-border-light: #E5E7EB;
+}
+
+/* Base styles */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior: none;
+}
+
+/* Dark mode (default) */
+:root {
+  color-scheme: dark;
+}
+
+.dark {
+  --tw-bg-base: var(--color-background);
+  --tw-surface: var(--color-surface);
+  --tw-text: var(--color-content);
+  --tw-border: var(--color-border);
+}
+
+.light {
+  --tw-bg-base: var(--color-background-light);
+  --tw-surface: var(--color-surface-light);
+  --tw-text: var(--color-content-light);
+  --tw-border: var(--color-border-light);
+  color-scheme: light;
+}
+
+.light .text-muted { color: #6B7280; }
+.light input, .light select, .light textarea {
+  color: var(--color-content-light);
+}
+
+/* Focus indicators for accessibility */
+*:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Safe areas for mobile */
+.safe-top { padding-top: env(safe-area-inset-top); }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-muted);
+  border-radius: 2px;
+}
+
+/* Animations */
+@keyframes slide-up {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.3s ease-out;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.2s ease-out;
+}
